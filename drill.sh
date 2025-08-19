@@ -84,7 +84,23 @@ if git remote get-url origin > /dev/null 2>&1; then
     fi
 else
     echo -e "${YELLOW}⚠️  No origin remote found${NC}"
-    echo -e "${BLUE}💡 To set up remote: git remote add origin <repository-url>${NC}"
+    echo -e "${BLUE}🔧 Setting up origin remote automatically...${NC}"
+    
+    if git remote add origin https://github.com/xcel24/chat-app.git; then
+        echo -e "${GREEN}✅ Origin remote added successfully${NC}"
+        echo -e "${BLUE}🚀 Pushing to origin...${NC}"
+        
+        if git push -u origin "$CURRENT_BRANCH"; then
+            echo -e "${GREEN}✅ Successfully pushed to origin/${CURRENT_BRANCH}${NC}"
+        else
+            echo -e "${RED}❌ Failed to push to origin${NC}"
+            echo -e "${YELLOW}💡 Check your GitHub credentials and repository access${NC}"
+            exit 1
+        fi
+    else
+        echo -e "${RED}❌ Failed to add origin remote${NC}"
+        exit 1
+    fi
 fi
 
 echo -e "${GREEN}🎉 Drill sequence completed successfully!${NC}"
